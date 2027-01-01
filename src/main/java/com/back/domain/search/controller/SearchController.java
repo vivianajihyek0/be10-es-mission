@@ -23,7 +23,7 @@ public class SearchController {
 
     @GetMapping
     public Page<SearchProduct> search(
-            @RequestParam @NotBlank String keyword,
+            @RequestParam(defaultValue = "") String keyword,
             @RequestParam(required = false) String category,
             @RequestParam(defaultValue = "0") @Min(0) int page,
             @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size

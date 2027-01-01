@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 
@@ -32,7 +33,11 @@ public class ProductService {
         return product;
     }
 
+    @Transactional(readOnly = true)
     public List<Product> search(String keyword) {
+        if(!StringUtils.hasText(keyword)) {
+            return findAll();
+        }
         return productRepository.findByNameContaining(keyword);
     }
 }

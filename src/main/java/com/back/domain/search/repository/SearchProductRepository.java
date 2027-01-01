@@ -7,6 +7,8 @@ import org.springframework.data.elasticsearch.annotations.Query;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 
 public interface SearchProductRepository extends ElasticsearchRepository<SearchProduct, String> {
+    Page<SearchProduct> findByCategory(String category, Pageable pageable);
+
     Page<SearchProduct> findByName(String keyword, Pageable pageable);
 
     Page<SearchProduct> findByNameAndCategory(String keyword, String category, Pageable pageable);

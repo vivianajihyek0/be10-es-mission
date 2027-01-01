@@ -26,7 +26,7 @@ public class ProductController {
 
 
     @GetMapping(params = "keyword")
-    public List<Product> search(@RequestParam @NotBlank String keyword) {
+    public List<Product> search(@RequestParam(defaultValue = "") String keyword) {
         return productService.search(keyword);
     }
 
