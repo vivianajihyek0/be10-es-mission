@@ -25,4 +25,11 @@ public class Product {
         this.description = description;
         this.price = price;
     }
+
+    public void update(String name, String category, String description, int price) {
+        this.name = name;
+        this.category = category;
+        this.description = description;
+        this.price = price;
+    }
 }

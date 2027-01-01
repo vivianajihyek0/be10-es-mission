@@ -34,4 +34,10 @@ public class SearchProduct {
                 product.getCategory()
         );
     }
+
+    public void update(String name, String category) {
+        this.name = name;
+        this.autoName = name;
+        this.category = category;
+    }
 }

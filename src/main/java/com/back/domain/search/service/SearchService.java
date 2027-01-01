@@ -2,6 +2,7 @@ package com.back.domain.search.service;
 
 import com.back.domain.product.entity.Product;
 import com.back.domain.product.repository.ProductRepository;
+import com.back.domain.search.SearchProductNotFound;
 import com.back.domain.search.document.SearchProduct;
 import com.back.domain.search.repository.SearchProductRepository;
 import lombok.RequiredArgsConstructor;
@@ -89,6 +90,19 @@ public class SearchService {
     // 상품 저장
     public void save(Product product) {
         searchProductRepository.save(SearchProduct.from(product));
+    }
+
+    // 상품 수정
+    public SearchProduct update(Product product) {
+        SearchProduct searchProduct = searchProductRepository.findById(Long.toString(product.getId()))
+                .orElseThrow(() -> new SearchProductNotFound(Long.toString(product.getId())));
+        searchProduct.update(product.getName(), product.getCategory());
+        return searchProductRepository.save(searchProduct);
+    }
+
+    // 상품 삭제
+    public void delete(Long id) {
+        searchProductRepository.deleteById(Long.toString(id));
     }
 
 
